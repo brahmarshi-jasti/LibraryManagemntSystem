@@ -1,0 +1,135 @@
+@page
+@model LibraryManagement.Web.Pages.Books.CreateModel
+@{
+    ViewData["Title"] = "Add New Book";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h1><i class="fas fa-plus me-2"></i>Add New Book</h1>
+        
+        <form method="post" class="needs-validation" novalidate>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Book.Title" class="form-label">Title *</label>
+                        <input asp-for="Book.Title" class="form-control" required />
+                        <span asp-validation-for="Book.Title" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Book.Author" class="form-label">Author *</label>
+                        <input asp-for="Book.Author" class="form-control" required />
+                        <span asp-validation-for="Book.Author" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Book.ISBN" class="form-label">ISBN *</label>
+                        <input asp-for="Book.ISBN" class="form-control" required />
+                        <span asp-validation-for="Book.ISBN" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Book.Publisher" class="form-label">Publisher</label>
+                        <input asp-for="Book.Publisher" class="form-control" />
+                        <span asp-validation-for="Book.Publisher" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Book.PublishedDate" class="form-label">Published Date</label>
+                        <input asp-for="Book.PublishedDate" type="date" class="form-control" />
+                        <span asp-validation-for="Book.PublishedDate" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Book.Category" class="form-label">Category</label>
+                        <select asp-for="Book.Category" class="form-select">
+                            <option value="">Select Category</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Thriller">Thriller</option>
+                        </select>
+                        <span asp-validation-for="Book.Category" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Book.TotalCopies" class="form-label">Total Copies *</label>
+                <input asp-for="Book.TotalCopies" type="number" min="1" class="form-control" required />
+                <span asp-validation-for="Book.TotalCopies" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Book.Description" class="form-label">Description</label>
+                <textarea asp-for="Book.Description" class="form-control" rows="4" placeholder="Brief description of the book..."></textarea>
+                <span asp-validation-for="Book.Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary me-2">
+                    <i class="fas fa-save me-1"></i>Add Book
+                </button>
+                <a asp-page="Index" class="btn btn-secondary">
+                    <i class="fas fa-times me-1"></i>Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle me-2"></i>Tips</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Ensure ISBN is unique</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Use proper title case for titles</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Include full author name</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Select appropriate category</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Add meaningful description</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Bootstrap form validation
+        (function() {
+            'use strict';
+            window.addEventListener('load', function() {
+                var forms = document.getElementsByClassName('needs-validation');
+                var validation = Array.prototype.filter.call(forms, function(form) {
+                    form.addEventListener('submit', function(event) {
+                        if (form.checkValidity() === false) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+            }, false);
+        })();
+    </script>
+}
