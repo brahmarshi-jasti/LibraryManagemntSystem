@@ -40,6 +40,21 @@ public class User
     
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
     
+    // Authentication fields
+    [Required]
+    [StringLength(255)]
+    public string PasswordHash { get; set; } = string.Empty;
+    
+    [StringLength(100)]
+    public string? PasswordResetToken { get; set; }
+    
+    public DateTime? PasswordResetTokenExpiry { get; set; }
+    
+    public DateTime? LastLoginAt { get; set; }
+    
+    [StringLength(50)]
+    public string Role { get; set; } = "Member"; // Member, Librarian, Admin
+    
     // Navigation properties
     public virtual ICollection<Loan> Loans { get; set; } = new List<Loan>();
     
